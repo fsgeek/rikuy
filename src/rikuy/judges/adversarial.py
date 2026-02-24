@@ -115,7 +115,7 @@ class AdversarialJudge(BaseJudge):
             judge_name=self.name,
             success=all_success,
             findings=all_findings,
-            description="Hostile-but-competent reviewers who try to find fatal flaws in methodology, theory, and significance.",
+            description="Hostile-but-competent reviewers who try to find fatal flaws in methodology, theory, and significance. These findings predict what a hostile reviewer will attack — use them to ensure the text provides enough defense for sympathetic reviewers to push back.",
             assessment="\n\n".join(all_assessments),
             latency_ms=total_latency,
             prompt_tokens=total_prompt,
