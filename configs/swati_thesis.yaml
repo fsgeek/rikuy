@@ -1,0 +1,33 @@
+# Rikuy config for Swati Goswami's thesis draft
+# "Accelerating Network Functions using Programmable Switches"
+
+project:
+  name: "Swati Goswami Thesis Review"
+
+document:
+  format: pdf
+  path: /home/tony/projects/rikuy/test_documents/swati-draft.pdf
+  section_pattern: "^Chapter \\d+"    # "Chapter 1", "Chapter 2", etc.
+  fallback_chunk_pages: 10
+
+venue:
+  name: "PhD Thesis Defense"
+  type: "doctoral dissertation"
+  description: "UBC Computer Science PhD thesis. Judge for clarity, completeness, argumentative rigor, and consistency across chapters."
+
+models:
+  default: "google/gemini-2.5-pro-preview"
+  temperature: 0.3
+
+judges:
+  - adversarial:
+      personas:
+        - adversarial_methods
+        - adversarial_theory
+  - redundancy
+  - conciseness
+  - copy_editor
+  - narrative
+
+output:
+  directory: ./reviews

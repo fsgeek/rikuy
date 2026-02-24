@@ -1,0 +1,33 @@
+# Rikuy config for reviewing thesis chapters (PDF)
+# Template — adjust path and section_pattern for your document
+
+project:
+  name: "Thesis Chapter Review"
+
+document:
+  format: pdf
+  path: /path/to/chapter.pdf
+  section_pattern: "^\\d+\\.\\d+\\s+"    # "1.1 Introduction" etc.
+  fallback_chunk_pages: 5                 # If regex detection fails
+
+venue:
+  name: "PhD Thesis"
+  type: "doctoral dissertation"
+  description: "Judge for clarity, completeness, argumentative rigor."
+
+models:
+  default: "google/gemini-2.5-pro-preview"
+  temperature: 0.3
+
+judges:
+  - adversarial:
+      personas:
+        - adversarial_methods
+        - adversarial_theory
+  - redundancy
+  - conciseness
+  - copy_editor
+  - narrative
+
+output:
+  directory: ./reviews
