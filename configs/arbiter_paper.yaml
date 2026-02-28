@@ -1,0 +1,41 @@
+# Rikuy config for Arbiter paper review
+# Cross-vendor analysis of system prompt interference patterns
+
+project:
+  name: "Arbiter: System Prompt Interference Detection"
+
+document:
+  format: latex
+  path: /home/tony/projects/arbiter/papers/
+  preferred_order:
+    - abstract.tex
+    - intro.tex
+    - background.tex
+    - methodology.tex
+    - results.tex
+    - discussion.tex
+    - conclusion.tex
+    - appendix.tex
+
+venue:
+  name: "arXiv preprint"
+  type: "preprint / workshop submission"
+  description: "Targeting arXiv first, then conference submission (ASPLOS-style: architecture + PL + OS)"
+
+models:
+  default: "google/gemini-2.5-pro-preview"
+  temperature: 0.3
+
+judges:
+  - adversarial:
+      personas:
+        - adversarial_methods
+        - adversarial_theory
+        - adversarial_significance
+  - redundancy
+  - conciseness
+  - copy_editor
+  - narrative
+
+output:
+  directory: ./reviews
