@@ -1,0 +1,35 @@
+# Rikuy config for Context Window Waste paper
+# Pichay project: measurement + intervention on agentic AI context waste
+# Target: arXiv preprint → systems venue (OSDI/SOSP/ASPLOS)
+
+project:
+  name: "Context Window Waste in Agentic AI Systems"
+
+document:
+  format: latex
+  path: /home/tony/projects/pichay/paper/
+  preferred_order:
+    - main.tex
+
+venue:
+  name: "arXiv preprint"
+  type: "preprint"
+  description: "Empirical measurement of context window waste in production agentic AI coding tools. 857 sessions, 54K API calls, 4.45B tokens. 21.8% addressable waste. Proxy-layer interventions achieve 37.1% reduction at 0.0254% fault rate. Systems framing: context windows as unmanaged physical memory."
+
+models:
+  default: "google/gemini-2.5-pro-preview"
+  temperature: 0.3
+
+judges:
+  - adversarial:
+      personas:
+        - adversarial_methods
+        - adversarial_theory
+        - adversarial_significance
+  - redundancy
+  - conciseness
+  - copy_editor
+  - narrative
+
+output:
+  directory: ./reviews

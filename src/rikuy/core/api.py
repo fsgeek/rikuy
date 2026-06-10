@@ -40,7 +40,7 @@ def call_openrouter(
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
         "HTTP-Referer": "https://github.com/fsgeek/rikuy",
-        "X-Title": app_label,
+        "X-Title": app_label.encode("ascii", "replace").decode("ascii"),
     }
     payload = {
         "model": model,
@@ -77,7 +77,7 @@ def call_openrouter(
             "success": True,
             "error": None,
             "latency_ms": latency_ms,
-            "response_text": message.get("content", ""),
+            "response_text": message.get("content") or "",
             "prompt_tokens": usage.get("prompt_tokens", 0),
             "completion_tokens": usage.get("completion_tokens", 0),
             "finish_reason": choice.get("finish_reason", ""),

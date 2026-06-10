@@ -6,6 +6,7 @@ Ported from ai-honesty/scripts/adversarial_judge.py.
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 from typing import Any
 
 from rikuy.core.api import call_with_retry
@@ -39,12 +40,15 @@ class AdversarialJudge(BaseJudge):
     ) -> JudgeResult:
         persona_names = self.config.get("personas", DEFAULT_PERSONAS)
         template_vars = self.config.get("template_vars", {})
+        search_dirs = [Path(d) for d in self.config.get("persona_search_dirs", [])]
 
         # Load personas
         personas = []
         for pname in persona_names:
             try:
-                persona = load_persona(pname, template_vars=template_vars)
+                persona = load_persona(
+                    pname, template_vars=template_vars, search_dirs=search_dirs
+                )
                 personas.append(persona)
             except FileNotFoundError:
                 print(f"  WARNING: Persona '{pname}' not found, skipping")
